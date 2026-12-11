@@ -219,7 +219,7 @@ footer{font-size:14px;color:var(--navy-soft)}
       <div class="card offer">
         <h3>Essencial</h3>
         <p class="price num">R$ 47</p>
-        <ul><li>Ebook em PDF (25 páginas)</li><li>Versão interativa com quiz</li><li>Simulador de uma empresa</li></ul>
+        <ul><li>Ebook em PDF (25 páginas), 2ª edição</li><li>Cronograma 2026–2033, conceitos e checklist de 12 itens</li><li>Leitura no celular, tablet ou computador</li></ul>
         <p class="note">Não precisa do Claude.</p>
         <a class="btn btn-ghost" href="#ofertas" data-plan="essencial" style="color:var(--pri)">Quero o Essencial</a>
       </div>
@@ -229,7 +229,7 @@ footer{font-size:14px;color:var(--navy-soft)}
         <p><span class="old num" id="old">De R$ 97</span></p>
         <p class="price num" id="price-completo">R$ 67</p>
         <p class="note" id="lanc-note">Preço de lançamento até 31/12/2026.</p>
-        <ul><li>Tudo do Essencial</li><li>Skill para o Claude com as 6 funções</li><li>Planilha multiempresa (até 40 empresas)</li><li>Atualizações gratuitas até 30/06/2027</li></ul>
+        <ul><li>Tudo do Essencial</li><li>Versão interativa com simulador de carga e quiz</li><li>Skill para o Claude com as 6 funções</li><li>Planilha multiempresa (até 40 empresas)</li><li>Atualizações gratuitas até 30/06/2027</li></ul>
         <p class="note">Para a skill, é preciso um plano pago do Claude (Pro ou superior).</p>
         <a class="btn btn-pri" href="#ofertas" data-plan="completo">Quero o Completo</a>
       </div>
@@ -257,10 +257,10 @@ footer{font-size:14px;color:var(--navy-soft)}
   <div class="wrap">
     <h2>Perguntas frequentes</h2>
     <div style="margin-top:20px;max-width:860px">
-      <details><summary>Preciso pagar o Claude para usar?</summary><p>Para a skill, sim: ela funciona nos planos pagos do Claude (Pro, Max, Team ou Enterprise). O Claude Pro custa cerca de R$ 110 por mês no Brasil. O Essencial (ebook, versão interativa e simulador) não precisa do Claude.</p></details>
+      <details><summary>Preciso pagar o Claude para usar?</summary><p>Para a skill, sim: ela funciona nos planos pagos do Claude (Pro, Max, Team ou Enterprise). O Claude Pro custa cerca de R$ 110 por mês no Brasil. O Essencial (ebook em PDF) não precisa do Claude.</p></details>
       <details><summary>É um produto oficial da Receita Federal?</summary><p>Não. É um material educativo independente. A skill orienta o Claude a consultar primeiro as fontes oficiais (Receita Federal, Comitê Gestor do IBS e LC 214/2025) e a citar o link de cada regra.</p></details>
       <details><summary>E se a lei mudar?</summary><p>O pacote é atualizado quando sai uma regra relevante. A 2ª edição, de 10/12/2026, já traz a CBS de 10,5% fixada pelo Senado. O Completo inclui atualizações até 30/06/2027 e o Escritório, por 12 meses.</p></details>
-      <details><summary>Funciona no celular e no tablet?</summary><p>Sim. A versão interativa e o simulador funcionam no navegador do celular, do tablet e do computador, sem internet depois de baixados. A planilha precisa do Excel.</p></details>
+      <details><summary>Funciona no celular e no tablet?</summary><p>Sim. O PDF abre em qualquer aparelho, e a versão interativa e o simulador (pacote Completo) funcionam no navegador do celular, do tablet e do computador, sem internet depois de baixados. A planilha precisa do Excel.</p></details>
       <details><summary>Substitui o meu contador?</summary><p>Não. O pacote ajuda a entender e a simular; decisões de enquadramento e de preço devem ser validadas por um profissional. Toda resposta da skill termina com esse lembrete.</p></details>
       <details><summary>Como instalo a skill?</summary><p>Em Configurações → Capacidades → Skills, no Claude, você faz o upload do arquivo .zip que vem no pacote. Leva cerca de dois minutos, e o passo a passo está no ebook e no arquivo LEIA-ME.</p></details>
     </div>
@@ -277,7 +277,7 @@ footer{font-size:14px;color:var(--navy-soft)}
 <script>
 {
   // Links de checkout: preencha com os links da Hotmart quando os produtos estiverem cadastrados.
-  const CHECKOUT = { essencial: 'https://pay.hotmart.com/Q108902661A', completo: 'https://pay.hotmart.com/O108902635K', escritorio: '' };
+  const CHECKOUT = { essencial: 'https://pay.hotmart.com/H108913581C', completo: 'https://pay.hotmart.com/O108902635K', escritorio: '' };
   const LANC_FIM = new Date(2026, 11, 31, 23, 59, 59), CBS_INI = new Date(2027, 0, 1);
   const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   const $ = id => document.getElementById(id);
