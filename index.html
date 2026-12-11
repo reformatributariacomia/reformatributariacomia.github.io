@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reforma Tributária com IA</title>
+<meta name="description" content="Guia de CBS e IBS com skill pronta para o Claude, simulador de carga e planilha para várias empresas. 2ª edição, atualizada com a CBS de 10,5% fixada pelo Senado.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reforma Tributária com IA">
+<meta property="og:description" content="Guia de CBS e IBS com skill pronta para o Claude, simulador de carga e planilha. 2ª edição, com a CBS de 10,5% fixada pelo Senado.">
+<meta property="og:image" content="https://reformatributariacomia.github.io/capa-produto.png">
+<meta property="og:url" content="https://reformatributariacomia.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Página de vendas do ebook Reforma Tributária com IA: guia de CBS e IBS com skill para o Claude, simulador de carga e planilha para várias empresas. Mostra o problema de 2027, o que vem no pacote, um simulador que o visitante testa, três ofertas com preços e perguntas frequentes. Também chamada de landing page ou página de captura do infoproduto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: profissional e direto, como um bom material de escritório contábil; frases curtas, números reais.
+   IDEA: a página se comporta como o próprio produto: uma conversa com a skill e um simulador que calcula na hora.
+   PICTURE: no topo, a resposta real da skill sobre a CBS de 2027; no meio, o simulador com os números do visitante.
+   COLOUR and TYPE: marinho #0E2A47 dominante nas faixas, branco, azul-petróleo #0B5D52 para ação; IBM Plex Sans + Condensed.
+   LAYOUT: faixas de largura total; conteúdo até 1180px; empilha abaixo de 760px (título, prova, ação). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5F7FA,#0B1220);--ink:light-dark(#0E1B2C,#E6ECF3);--card:light-dark(#FFFFFF,#111A2B);
+  --muted:light-dark(#ECF0F4,#17233A);--soft:light-dark(#4A5A6E,#9AA8BB);--line:light-dark(#D7DEE7,#26344B);
+  --pri:light-dark(#0B5D52,#4CC1AE);--on-pri:light-dark(#FFFFFF,#04201C);--pri-soft:light-dark(#E2F0ED,#12302C);
+  --warn:light-dark(#8A5300,#F0B45A);--warn-soft:light-dark(#FBF0DC,#2E2410);
+  --navy:light-dark(#0E2A47,#0D1D33);--on-navy:#F3F6FA;--navy-soft:#A9BCD3;--navy-line:light-dark(#2A4767,#253A57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(30px,3.8vw,42px)}h3{font-size:20px;line-height:1.2}
+p{margin:0}a{color:var(--pri)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.navy{background:var(--navy);color:var(--on-navy)}.navy a{color:#7FD8C8}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--soft);max-width:60ch}.navy .lead{color:var(--navy-soft)}
+.grid{display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:10px;font:600 16px/1.2 "IBM Plex Sans",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .2s}
+.btn-pri{background:var(--pri);color:var(--on-pri)}.navy .btn-pri{background:#4CC1AE;color:#04201C}
+.btn-ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:hover{transform:translateY(-1px)}:focus-visible{outline:3px solid #4CC1AE;outline-offset:3px;border-radius:8px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;background:var(--pri-soft);color:var(--pri)}
+.navy .pill{background:rgba(76,193,174,.16);color:#7FD8C8}
+.num{font-variant-numeric:tabular-nums}
+/* topo */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chat{background:#F3F6FA;color:#0E1B2C;border-radius:18px;padding:20px;box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}
+.chat .who{font-size:12px;letter-spacing:.02em;color:#4A5A6E;margin-bottom:6px}
+.chat .q{background:#0B5D52;color:#fff;border-radius:14px 14px 4px 14px;padding:12px 14px;margin-left:12%}
+.chat .a{background:#fff;border:1px solid #D7DEE7;border-radius:14px 14px 14px 4px;padding:14px 16px;margin-top:14px;font-size:15px}
+.chat .a p+p{margin-top:8px}.chat .src{font-size:13px;color:#4A5A6E}
+.chat .tag{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:#4A5A6E}
+.strip{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:center;padding:18px max(5vw,16px);background:var(--pri);color:var(--on-pri);font-weight:600;text-align:center}
+.strip b{font-size:20px}
+/* problema / pacote */
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big{font:700 34px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--pri)}
+.pack{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pack .card{display:flex;flex-direction:column;gap:10px}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--pri-soft);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:var(--pri);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* simulador */
+.sim{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select,input{width:100%;min-height:48px;font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.fields{display:grid;gap:14px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.res .card{padding:16px}.res .v{font:700 clamp(24px,3vw,34px)/1.1 "IBM Plex Sans Condensed",sans-serif;margin-top:4px;white-space:nowrap}
+.res .d{font-size:14px;margin-top:4px}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;border-radius:6px;background:var(--muted);overflow:hidden}.bar .t i{display:block;height:100%;background:var(--pri);border-radius:6px;transition:width .5s}
+.bar .t i.up{background:var(--warn)}.bar .t i.now{background:var(--soft)}
+.bar span:last-child{text-align:right;white-space:nowrap}
+.note{font-size:13px;color:var(--soft)}
+/* funções */
+.fn{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fn .card p.ex{margin-top:10px;font-size:14px;color:var(--soft);font-style:italic}
+.fn h3 small{display:block;font:600 13px "IBM Plex Sans",sans-serif;color:var(--pri);margin-bottom:6px}
+/* ofertas */
+.offers{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.offer{display:flex;flex-direction:column;gap:14px;position:relative}
+.offer.main{border:2px solid var(--pri);box-shadow:0 18px 50px -28px rgba(11,93,82,.6)}
+.offer .price{font:700 44px/1 "IBM Plex Sans Condensed",sans-serif;white-space:nowrap}
+.offer .old{color:var(--soft);text-decoration:line-through;font-size:16px;white-space:nowrap}
+.offer ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;flex:1;align-content:start}
+.offer li{padding-left:26px;position:relative}
+.offer li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(-45deg)}
+.offer .flag{position:absolute;top:-13px;left:22px}
+.checkout-msg{font-size:14px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 12px}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--pri)}details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--soft);max-width:70ch}
+footer{font-size:14px;color:var(--navy-soft)}
+@media(max-width:1000px){.pack{grid-template-columns:repeat(2,minmax(0,1fr))}.fn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.cols3,.offers,.fn{grid-template-columns:minmax(0,1fr)}.offer.main{order:-1}}
+@media(max-width:560px){.pack,.fields{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:3em minmax(0,1fr) 5.6em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band navy">
+  <div class="wrap hero">
+    <div>
+      <span class="pill">2ª edição · atualizada com a decisão do Senado de 9/12/2026</span>
+      <h1 style="margin-top:18px">A reforma tributária dentro do seu Claude.</h1>
+      <p class="lead" style="margin-top:18px">Guia completo de CBS e IBS, skill pronta para o Claude, simulador de carga e planilha para várias empresas. Para contadores, escritórios e empresários que precisam acertar preço, nota e caixa a partir de janeiro.</p>
+      <div class="ctas">
+        <a class="btn btn-pri" href="#ofertas" id="hero-cta">Quero o Completo</a>
+        <a class="btn btn-ghost" href="#simulador">Testar o simulador</a>
+      </div>
+    </div>
+    <figure class="chat" style="margin:0" aria-label="Exemplo de resposta da skill">
+      <div class="tag"><span>Claude com a skill reforma-tributaria-ia</span><span>10/12/2026</span></div>
+      <p class="who" style="text-align:right">Você</p>
+      <p class="q">Qual será a alíquota da CBS em 2027? Cite a fonte.</p>
+      <div class="a">
+        <p>O Senado fixou a alíquota de referência da CBS de 2027 em <strong>10,5%</strong> em 9/12/2026 (PRS 76/2026). Como 0,1 ponto fica com o IBS em 2027 e 2028, a CBS cobrada será de <strong>10,4%</strong>.</p>
+        <p class="src">Fonte: Senado Notícias, 09/12/2026 · Valide com seu contador antes de aplicar.</p>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<div class="strip num" aria-live="polite">
+  <span>A CBS começa a ser cobrada em 1º/1/2027 · <b id="dias-cbs">—</b></span>
+  <span id="strip-lanc">Preço de lançamento até 31/12 · <b id="dias-lanc">—</b></span>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Em janeiro, a nota fiscal muda. Sua empresa já sabe quanto vai pagar?</h2>
+    <p class="lead" style="margin-top:14px">PIS e Cofins acabam em 2027 e dão lugar à CBS. ICMS e ISS só saem de cena em 2033. Durante sete anos, quem errar a conta erra o preço.</p>
+    <div class="grid cols3" style="margin-top:32px">
+      <div class="card"><p class="big num">10,4%</p><h3 style="margin-top:12px">CBS cobrada a partir de janeiro</h3><p style="margin-top:8px;color:var(--soft)">Referência de 10,5% fixada pelo Senado. Quem vende com margem apertada precisa reprecificar agora.</p></div>
+      <div class="card"><p class="big num">7 anos</p><h3 style="margin-top:12px">Dois sistemas ao mesmo tempo</h3><p style="margin-top:8px;color:var(--soft)">De 2027 a 2032, tributos novos e antigos convivem. A carga muda todo ano até 2033.</p></div>
+      <div class="card"><p class="big num">fev/2027</p><h3 style="margin-top:12px">Primeira apuração assistida</h3><p style="margin-top:8px;color:var(--soft)">A Receita entrega a apuração pré-preenchida; a empresa tem até o fim do mês seguinte para conferir e ajustar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>O que vem no pacote</h2>
+    <p class="lead" style="margin-top:14px">Não é só leitura: são ferramentas para usar no dia a dia, atualizadas quando a lei muda.</p>
+    <div class="grid pack" style="margin-top:32px">
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5M8 13h8M8 17h6"/></svg></span><h3>Ebook em PDF</h3><p class="note">25 páginas: o que muda, cronograma 2026–2033, conceitos, impactos por perfil e checklist.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M7 9l3 3-3 3M13 15h4"/></svg></span><h3>Versão interativa</h3><p class="note">O ebook no navegador, no celular ou no computador, com quiz final de 12 perguntas.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>Skill para o Claude</h3><p class="note">O Claude passa a responder sobre CBS e IBS com fonte oficial, em 6 formatos de trabalho.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Simulador de carga</h3><p class="note">Quanto sua empresa paga hoje e em cada ano até 2033, com a conta passo a passo.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><h3>Planilha multiempresa</h3><p class="note">Até 20 empresas do Lucro Real/Presumido e 20 do Simples, com fórmulas protegidas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="simulador">
+  <div class="wrap">
+    <h2>Teste com os números da sua empresa</h2>
+    <p class="lead" style="margin-top:14px">Esta é uma amostra do simulador que vem no pacote. A versão completa inclui o Simples Nacional, redução por setor e alíquotas editáveis.</p>
+    <div class="sim" style="margin-top:32px">
+      <form class="card fields" id="f" novalidate>
+        <div><label for="regime">Regime atual</label><select id="regime"><option value="real">Lucro Real</option><option value="presumido">Lucro Presumido</option></select></div>
+        <div><label for="ativ">Atividade</label><select id="ativ"><option value="comercio">Comércio ou indústria (ICMS)</option><option value="servicos">Serviços (ISS)</option></select></div>
+        <div><label for="vendas">Faturamento mensal (R$)</label><input id="vendas" type="number" inputmode="decimal" min="0" step="1000" value="100000"></div>
+        <div><label for="compras">Compras com crédito (R$/mês)</label><input id="compras" type="number" inputmode="decimal" min="0" step="1000" value="60000"></div>
+        <div><label for="local" id="local-l">ICMS atual (%)</label><input id="local" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="18"></div>
+      </form>
+      <div class="grid" aria-live="polite">
+        <div class="res">
+          <div class="card"><p class="note">Hoje (2026)</p><p class="v num" id="r0">—</p><p class="d note num" id="p0"></p></div>
+          <div class="card"><p class="note">2027</p><p class="v num" id="r1">—</p><p class="d num" id="d1"></p></div>
+          <div class="card"><p class="note">2033</p><p class="v num" id="r2">—</p><p class="d num" id="d2"></p></div>
+        </div>
+        <div class="card"><p style="font-weight:600">Tributos sobre consumo por mês, ano a ano</p><div class="bars num" id="bars"></div></div>
+        <p class="note">Estimativa educativa: valores sem tributos embutidos, crédito integral nas compras, CBS de 10,4% em 2027–2028 e 26,5% de CBS + IBS em 2033 (teto legal). Não considera IRPJ, CSLL nem regimes específicos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>As 6 funções da skill</h2>
+    <p class="lead" style="margin-top:14px">Você pergunta em português comum. A skill consulta as fontes oficiais primeiro e responde no formato certo para cada tarefa.</p>
+    <div class="grid fn" style="margin-top:32px">
+      <div class="card"><h3><small>Função 1</small>Dúvida rápida</h3><p style="margin-top:8px">Regra, alíquota ou prazo em poucas frases, com link e data da fonte.</p><p class="ex">“O serviço de [descrição] tem redução de alíquota? Cite o artigo da LC 214/2025.”</p></div>
+      <div class="card"><h3><small>Função 2</small>Simulação de carga</h3><p style="margin-top:8px">Premissas, conta passo a passo e tabela de hoje, 2027 e 2033.</p><p class="ex">“Simule minha carga em 2027 e 2033, passo a passo.”</p></div>
+      <div class="card"><h3><small>Função 3</small>Simples: DAS ou por fora</h3><p style="margin-top:8px">Compara as duas opções do Simples Híbrido pelo lucro da empresa e pelo custo do cliente.</p><p class="ex">“Vale a pena recolher IBS e CBS por fora?”</p></div>
+      <div class="card"><h3><small>Função 4</small>Revisão de nota fiscal</h3><p style="margin-top:8px">Confere CST, cClassTrib, base e valores de IBS e CBS e aponta a causa no ERP.</p><p class="ex">“Revise o grupo de IBS/CBS deste XML.”</p></div>
+      <div class="card"><h3><small>Função 5</small>Plano de ação</h3><p style="margin-top:8px">Checklist com responsável, prazo e status, na ordem certa de execução.</p><p class="ex">“Monte o plano para estar pronto em janeiro.”</p></div>
+      <div class="card"><h3><small>Função 6</small>Aviso de incerteza</h3><p style="margin-top:8px">Quando a regra ainda não saiu, diz o que se sabe, o que falta e onde conferir.</p><p class="ex">“A CBS foi adiada para 2028?”</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid cols3" style="align-items:start">
+    <div><h2>Para quem é</h2></div>
+    <div class="card"><h3>Serve para</h3><ul style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px"><li>Contadores e escritórios que precisam orientar clientes até janeiro</li><li>Empresários do Lucro Real, Presumido e Simples que vendem para empresas</li><li>Equipes de financeiro e faturamento que vão reprecificar</li></ul></div>
+    <div class="card"><h3>Não serve para</h3><ul style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px"><li>Quem procura parecer jurídico ou planejamento tributário personalizado</li><li>Quem quer usar a skill sem um plano pago do Claude (fique com o Essencial)</li><li>Regimes específicos (combustíveis, financeiro, imóveis) em profundidade</li></ul></div>
+  </div>
+</section>
+
+<section class="band navy" id="ofertas">
+  <div class="wrap">
+    <h2>Escolha seu pacote</h2>
+    <p class="lead" style="margin-top:14px">Pagamento e entrega pela Hotmart. Você recebe o acesso por e-mail logo após a compra.</p>
+    <div class="grid offers" style="margin-top:36px;color:var(--ink)">
+      <div class="card offer">
+        <h3>Essencial</h3>
+        <p class="price num">R$ 47</p>
+        <ul><li>Ebook em PDF (25 páginas)</li><li>Versão interativa com quiz</li><li>Simulador de uma empresa</li></ul>
+        <p class="note">Não precisa do Claude.</p>
+        <a class="btn btn-ghost" href="#ofertas" data-plan="essencial" style="color:var(--pri)">Quero o Essencial</a>
+      </div>
+      <div class="card offer main">
+        <span class="pill flag" style="background:var(--pri);color:var(--on-pri)">Recomendado</span>
+        <h3>Completo</h3>
+        <p><span class="old num" id="old">De R$ 97</span></p>
+        <p class="price num" id="price-completo">R$ 67</p>
+        <p class="note" id="lanc-note">Preço de lançamento até 31/12/2026.</p>
+        <ul><li>Tudo do Essencial</li><li>Skill para o Claude com as 6 funções</li><li>Planilha multiempresa (até 40 empresas)</li><li>Atualizações gratuitas até 30/06/2027</li></ul>
+        <p class="note">Para a skill, é preciso um plano pago do Claude (Pro ou superior).</p>
+        <a class="btn btn-pri" href="#ofertas" data-plan="completo">Quero o Completo</a>
+      </div>
+      <div class="card offer">
+        <h3>Escritório</h3>
+        <p class="price num">R$ 297</p>
+        <ul><li>Tudo do Completo para até 5 pessoas do escritório</li><li>Atualizações por 12 meses</li><li>Kit de comunicação com clientes: posts, e-mails e mensagens prontos</li></ul>
+        <p class="note">Ideal para orientar a carteira de clientes.</p>
+        <a class="btn btn-ghost" href="#ofertas" data-plan="escritorio" style="color:var(--pri)">Quero o Escritório</a>
+      </div>
+    </div>
+    <p class="checkout-msg" id="checkout-msg" hidden style="margin-top:18px">O pacote Escritório abre em breve. Enquanto isso, o Completo já está disponível.</p>
+    <p class="lead" style="margin-top:28px;font-size:16px">Depois do período incluído, o Clube de Atualização mantém skill, ebook e planilha em dia por R$ 19,90 por mês. Opcional.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid cols3" style="align-items:start">
+    <div><h2>Garantia de 7 dias</h2></div>
+    <div class="card" style="grid-column:span 2"><p>Se o pacote não servir para você, peça o reembolso em até 7 dias após a compra, pela própria Hotmart, sem precisar justificar.</p></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div style="margin-top:20px;max-width:860px">
+      <details><summary>Preciso pagar o Claude para usar?</summary><p>Para a skill, sim: ela funciona nos planos pagos do Claude (Pro, Max, Team ou Enterprise). O Claude Pro custa cerca de R$ 110 por mês no Brasil. O Essencial (ebook, versão interativa e simulador) não precisa do Claude.</p></details>
+      <details><summary>É um produto oficial da Receita Federal?</summary><p>Não. É um material educativo independente. A skill orienta o Claude a consultar primeiro as fontes oficiais (Receita Federal, Comitê Gestor do IBS e LC 214/2025) e a citar o link de cada regra.</p></details>
+      <details><summary>E se a lei mudar?</summary><p>O pacote é atualizado quando sai uma regra relevante. A 2ª edição, de 10/12/2026, já traz a CBS de 10,5% fixada pelo Senado. O Completo inclui atualizações até 30/06/2027 e o Escritório, por 12 meses.</p></details>
+      <details><summary>Funciona no celular e no tablet?</summary><p>Sim. A versão interativa e o simulador funcionam no navegador do celular, do tablet e do computador, sem internet depois de baixados. A planilha precisa do Excel.</p></details>
+      <details><summary>Substitui o meu contador?</summary><p>Não. O pacote ajuda a entender e a simular; decisões de enquadramento e de preço devem ser validadas por um profissional. Toda resposta da skill termina com esse lembrete.</p></details>
+      <details><summary>Como instalo a skill?</summary><p>Em Configurações → Capacidades → Skills, no Claude, você faz o upload do arquivo .zip que vem no pacote. Leva cerca de dois minutos, e o passo a passo está no ebook e no arquivo LEIA-ME.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band navy">
+  <div class="wrap grid" style="gap:12px">
+    <p style="font-weight:600;color:var(--on-navy)">Reforma Tributária com IA · 2ª edição · dezembro de 2026</p>
+    <p>Conteúdo educativo. Não substitui contador ou advogado tributarista. Não é produto oficial da Receita Federal. Alíquotas e prazos podem mudar; confira sempre as fontes oficiais.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Links de checkout: preencha com os links da Hotmart quando os produtos estiverem cadastrados.
+  const CHECKOUT = { essencial: 'https://pay.hotmart.com/Q108902661A', completo: 'https://pay.hotmart.com/O108902635K', escritorio: '' };
+  const LANC_FIM = new Date(2026, 11, 31, 23, 59, 59), CBS_INI = new Date(2027, 0, 1);
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const $ = id => document.getElementById(id);
+  const hoje = new Date();
+  const dias = d => Math.ceil((d - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5);
+  const dc = dias(CBS_INI), dl = dias(new Date(2026, 11, 31));
+  $('dias-cbs').textContent = dc > 1 ? 'faltam ' + dc + ' dias' : dc === 1 ? 'falta 1 dia' : 'já em vigor';
+  if (hoje > LANC_FIM) {
+    $('strip-lanc').hidden = true; $('old').hidden = true; $('lanc-note').hidden = true;
+    $('price-completo').textContent = 'R$ 97';
+  } else {
+    $('dias-lanc').textContent = dl > 0 ? (dl === 1 ? 'último dia amanhã' : 'faltam ' + dl + ' dias') : 'último dia';
+    $('hero-cta').textContent = 'Quero o Completo por R$ 67';
+  }
+  document.querySelectorAll('[data-plan]').forEach(a => {
+    const url = CHECKOUT[a.dataset.plan];
+    if (url) { a.href = url; a.rel = 'noopener'; }
+    else a.addEventListener('click', e => { e.preventDefault(); $('checkout-msg').hidden = false; });
+  });
+
+  // Simulador (mesma lógica do pacote; premissas fixas da 2ª edição)
+  const C27 = .104, IBT = .001, T33 = .265, CBSF = C27 + IBT, IBSF = T33 - CBSF;
+  const SH = { 2029: .1, 2030: .2, 2031: .3, 2032: .4 };
+  function calc(p) {
+    const V = Math.max(+p.vendas || 0, 0), C = Math.max(+p.compras || 0, 0), VA = Math.max(V - C, 0);
+    const pis = p.regime === 'real' ? .0925 * VA : .0365 * V;
+    const loc = (+p.local || 0) / 100, local = p.ativ === 'comercio' ? loc * VA : loc * V;
+    const rows = [];
+    for (let y = 2026; y <= 2033; y++) {
+      let t;
+      if (y === 2026) t = pis + local;
+      else if (y <= 2028) t = local + (C27 + IBT) * VA;
+      else if (y <= 2032) t = local * (1 - SH[y]) + CBSF * VA + SH[y] * IBSF * VA;
+      else t = (CBSF + IBSF) * VA;
+      rows.push({ y, t });
+    }
+    return { rows, V };
+  }
+  const ids = ['regime', 'ativ', 'vendas', 'compras', 'local'];
+  function delta(a, b) {
+    const d = a - b;
+    if (Math.abs(d) < .5) return '<span class="note">igual a hoje</span>';
+    return '<span style="color:var(' + (d > 0 ? '--warn' : '--pri') + ')">' + (d > 0 ? '+' : '−') + brl.format(Math.abs(d)) + ' por mês</span>';
+  }
+  function render() {
+    const p = {}; ids.forEach(k => p[k] = $(k).value);
+    $('local-l').textContent = p.ativ === 'comercio' ? 'ICMS atual (%)' : 'ISS atual (%)';
+    const { rows, V } = calc(p), h = rows[0].t, a = rows[1].t, z = rows[7].t;
+    $('r0').textContent = brl.format(h); $('p0').textContent = V ? (h / V * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '% do faturamento' : '';
+    $('r1').textContent = brl.format(a); $('d1').innerHTML = delta(a, h);
+    $('r2').textContent = brl.format(z); $('d2').innerHTML = delta(z, h);
+    const max = Math.max(...rows.map(r => r.t)) || 1;
+    $('bars').innerHTML = rows.map(r => '<div class="bar"><span>' + r.y + '</span><div class="t"><i class="' + (r.y === 2026 ? 'now' : r.t > h + .5 ? 'up' : '') + '" style="width:' + (r.t / max * 100).toFixed(1) + '%"></i></div><span>' + brl.format(r.t) + '</span></div>').join('');
+  }
+  ids.forEach(k => { $(k).addEventListener('input', render); $(k).addEventListener('change', render); });
+  render();
+}
+</script>
+</body>
+</html>
